@@ -1,0 +1,19 @@
+C:\Users\konez\source\repos\Calls by hours\bin\Release\net8.0-windows\Calls by hours.exe
+C:\Users\konez\source\repos\Calls by hours\bin\Release\net8.0-windows\Calls by hours.deps.json
+C:\Users\konez\source\repos\Calls by hours\bin\Release\net8.0-windows\Calls by hours.runtimeconfig.json
+C:\Users\konez\source\repos\Calls by hours\bin\Release\net8.0-windows\Calls by hours.dll
+C:\Users\konez\source\repos\Calls by hours\bin\Release\net8.0-windows\Calls by hours.pdb
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\MainWindow.baml
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\MainWindow.g.cs
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\App.g.cs
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\Calls by hours_MarkupCompile.cache
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\Calls by hours.g.resources
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\Calls by hours.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\Calls by hours.AssemblyInfoInputs.cache
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\Calls by hours.AssemblyInfo.cs
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\Calls by hours.csproj.CoreCompileInputs.cache
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\Calls by hours.dll
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\refint\Calls by hours.dll
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\Calls by hours.pdb
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\Calls by hours.genruntimeconfig.cache
+C:\Users\konez\source\repos\Calls by hours\obj\Release\net8.0-windows\ref\Calls by hours.dll

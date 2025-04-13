@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35027.167
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calls by hours", "Calls by hours.csproj", "{6576EFA1-DA88-42CA-8B32-61F44195E0EA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6576EFA1-DA88-42CA-8B32-61F44195E0EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6576EFA1-DA88-42CA-8B32-61F44195E0EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6576EFA1-DA88-42CA-8B32-61F44195E0EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6576EFA1-DA88-42CA-8B32-61F44195E0EA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3946BFA4-A5F0-4FE4-9C17-45541706223D}
+	EndGlobalSection
+EndGlobal

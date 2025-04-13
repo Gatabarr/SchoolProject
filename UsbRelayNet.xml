@@ -1,0 +1,758 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>UsbRelayNet</name>
+    </assembly>
+    <members>
+        <member name="T:UsbRelayNet.HidLib.HidDeviceInfo">
+            <summary>
+                Collected information about connected USB HID.
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.HidLib.HidDeviceInfo.Path">
+            <summary>
+                A NULL-terminated string that contains the device interface path. This path can be passed to Win32 functions such
+                as CreateFile.
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.HidLib.HidDeviceInfo.VendorID">
+            <summary>
+                Specifies a HID device's vendor ID.
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.HidLib.HidDeviceInfo.ProductId">
+            <summary>
+                Specifies a HID device's product ID.
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.HidLib.HidDeviceInfo.Version">
+            <summary>
+                Specifies the manufacturer's revision number for a HIDClass device.
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.HidLib.HidDeviceInfo.Vendor">
+            <summary>
+                A top-level collection's embedded string that identifies the manufacturer.
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.HidLib.HidDeviceInfo.Product">
+            <summary>
+                A top-level collection that identifies the manufacturer's product.
+            </summary>
+        </member>
+        <member name="T:UsbRelayNet.RelayLib.Relay">
+            <summary>
+                Public interface to control USB relay module.
+            </summary>
+        </member>
+        <member name="M:UsbRelayNet.RelayLib.Relay.#ctor(UsbRelayNet.RelayLib.RelayInfo)">
+            <summary>
+                Constructor from RelayInfo.
+            </summary>
+            <param name="deviceInfo">Relay module info.</param>
+        </member>
+        <member name="P:UsbRelayNet.RelayLib.Relay.Info">
+            <summary>
+                Underlying HID info
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.RelayLib.Relay.IsOpened">
+            <summary>
+                True, if connection established.
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.RelayLib.Relay.ChannelsCount">
+            <summary>
+                Number of channels available on relay module.
+            </summary>
+        </member>
+        <member name="M:UsbRelayNet.RelayLib.Relay.Dispose">
+            <inheritdoc />
+        </member>
+        <member name="M:UsbRelayNet.RelayLib.Relay.Open">
+            <summary>
+                Establishes a connection to the relay module.
+            </summary>
+            <returns>True, if the operation is successful.</returns>
+        </member>
+        <member name="M:UsbRelayNet.RelayLib.Relay.Close">
+            <summary>
+                Terminates the connection with the relay module.
+            </summary>
+        </member>
+        <member name="M:UsbRelayNet.RelayLib.Relay.ReadId">
+            <summary>
+                Reads Id of the relay module.
+            </summary>
+            <returns>Id of the relay module.</returns>
+        </member>
+        <member name="M:UsbRelayNet.RelayLib.Relay.WriteId(System.String)">
+            <summary>
+                Writes new Id to the relay module.
+            </summary>
+            <param name="id">New Id value.</param>
+        </member>
+        <member name="M:UsbRelayNet.RelayLib.Relay.ReadChannel(System.Int32)">
+            <summary>
+                Reads state of specified channel.
+            </summary>
+            <param name="channel">Channel number, 1…8.</param>
+            <returns>State of channel.</returns>
+        </member>
+        <member name="M:UsbRelayNet.RelayLib.Relay.ReadChannels">
+            <summary>
+                Read state of all channels.
+            </summary>
+            <returns>State of channels.</returns>
+        </member>
+        <member name="M:UsbRelayNet.RelayLib.Relay.WriteChannel(System.Int32,System.Boolean)">
+            <summary>
+                Writes state of specified channel.
+            </summary>
+            <param name="channel">Channel number, 1…8.</param>
+            <param name="state">New state of channel.</param>
+            <returns>True, if state was successfully changed.</returns>
+        </member>
+        <member name="M:UsbRelayNet.RelayLib.Relay.WriteChannels(System.Boolean)">
+            <summary>
+                Writes state of all channels at once.
+            </summary>
+            <param name="state">New state of all channels.</param>
+            <returns>True, if state was successfully changed.</returns>
+        </member>
+        <member name="T:UsbRelayNet.RelayLib.RelayInfo">
+            <summary>
+                Information about found relay module.
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.RelayLib.RelayInfo.Id">
+            <summary>
+                Id of relay module.
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.RelayLib.RelayInfo.ChannelsCount">
+            <summary>
+                Number of channels available on relay module.
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.RelayLib.RelayInfo.HidInfo">
+            <summary>
+                Information about HID.
+            </summary>
+        </member>
+        <member name="T:UsbRelayNet.RelayLib.RelaysEnumerator">
+            <summary>
+                The class searches and collects information about connected USB relay modules.
+            </summary>
+        </member>
+        <member name="M:UsbRelayNet.RelayLib.RelaysEnumerator.CollectInfo">
+            <summary>
+                Search and collect information.
+            </summary>
+            <returns>A collection of information about devices found..</returns>
+        </member>
+        <member name="T:UsbRelayNet.Win32.Constants">
+            <summary>
+                Constants used for system functions.
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Constants.DIGCF_PRESENT">
+            <summary>
+                Return only devices that are currently present in a system.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/setupapi/nf-setupapi-setupdigetclassdevsexw">
+                    SetupDiGetClassDevsExW
+                    function
+                </see>
+                .
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Constants.DIGCF_DEVICEINTERFACE">
+            <summary>
+                Return devices that support device interfaces for the specified device interface classes.
+                This flag must be set in the Flags parameter if the Enumerator parameter specifies a device instance ID.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/setupapi/nf-setupapi-setupdigetclassdevsexw">
+                    SetupDiGetClassDevsExW
+                    function
+                </see>
+                .
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Constants.GENERIC_READ">
+            <summary>
+                Read access.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew#remarks">
+                    CreateFileW
+                    function
+                </see>
+                .
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Constants.GENERIC_WRITE">
+            <summary>
+                Write access.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew#remarks">
+                    CreateFileW
+                    function
+                </see>
+                .
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Constants.FILE_SHARE_WRITE">
+            <summary>
+                Enables subsequent open operations on a file or device to request write access.
+                Otherwise, other processes cannot open the file or device if they request write access.
+                If this flag is not specified, but the file or device has been opened for write access or has a file mapping with
+                write access, the function fails.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew#remarks">
+                    CreateFileW
+                    function
+                </see>
+                .
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Constants.FILE_SHARE_READ">
+            <summary>
+                Enables subsequent open operations on a file or device to request read access.
+                Otherwise, other processes cannot open the file or device if they request read access.
+                If this flag is not specified, but the file or device has been opened for read access, the function fails.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew#remarks">
+                    CreateFileW
+                    function
+                </see>
+                .
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Constants.OPEN_EXISTING">
+            <summary>
+                Opens a file or device, only if it exists.
+                If the specified file or device does not exist, the function fails and the last-error code is set to
+                ERROR_FILE_NOT_FOUND(2).
+                For more information about devices, see the Remarks section.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew#remarks">
+                    CreateFileW
+                    function
+                </see>
+                .
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Constants.INVALID_HANDLE_VALUE">
+            <summary>
+                Value of invalid handle (-1).
+            </summary>
+        </member>
+        <member name="T:UsbRelayNet.Win32.Hid">
+            <summary>
+                Functions, imported from hid.dll
+            </summary>
+        </member>
+        <member name="T:UsbRelayNet.Win32.Hid.HidD_Attributes">
+            <summary>
+                The HIDD_ATTRIBUTES structure contains vendor information about a HIDClass device.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/hidsdi/ns-hidsdi-_hidd_attributes">
+                    HIDD_ATTRIBUTES
+                    structure
+                </see>
+                .
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Hid.HidD_Attributes.Size">
+            <summary>
+                Specifies the size, in bytes, of a HIDD_ATTRIBUTES structure.
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Hid.HidD_Attributes.VendorID">
+            <summary>
+                Specifies a HID device's vendor ID.
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Hid.HidD_Attributes.ProductID">
+            <summary>
+                Specifies a HID device's product ID.
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.Hid.HidD_Attributes.VersionNumber">
+            <summary>
+                Specifies the manufacturer's revision number for a HIDClass device.
+            </summary>
+        </member>
+        <member name="P:UsbRelayNet.Win32.Hid.HidD_Attributes.VersionString">
+            <summary>
+                Specifies the manufacturer's revision number for a HIDClass device as string.
+            </summary>
+        </member>
+        <member name="M:UsbRelayNet.Win32.Hid.HidD_GetManufacturerString(System.IntPtr,System.Byte@,System.UInt32)">
+            <summary>
+                The HidD_GetManufacturerString routine returns a top-level collection's embedded string that identifies the
+                manufacturer.
+                <br />
+                See
+                <see
+                    href="https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/hidsdi/nf-hidsdi-hidd_getmanufacturerstring">
+                    HidD_GetManufacturerString
+                    function
+                </see>
+                .
+            </summary>
+            <param name="hFile">Specifies an open handle to a top-level collection.</param>
+            <param name="lpBuffer">
+                Pointer to a caller-allocated buffer that the routine uses to return the collection's manufacturer string.
+                The routine returns a NULL-terminated wide character string in a human-readable format.
+            </param>
+            <param name="BufferLength">
+                Specifies the length, in bytes, of a caller-allocated buffer provided at Buffer.
+                If the buffer is not large enough to return the entire NULL-terminated embedded string, the routine returns nothing
+                in the buffer.
+            </param>
+            <returns>
+                HidD_HidD_GetManufacturerString returns TRUE if it returns the entire NULL-terminated embedded string.
+                Otherwise, the routine returns FALSE. Use GetLastError to get extended error information.
+            </returns>
+        </member>
+        <member name="M:UsbRelayNet.Win32.Hid.HidD_GetProductString(System.IntPtr,System.Byte@,System.UInt32)">
+            <summary>
+                The HidD_GetProductString routine returns the embedded string of a top-level collection that identifies the
+                manufacturer's product.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/hidsdi/nf-hidsdi-hidd_getproductstring">
+                    HidD_GetProductString
+                    function
+                </see>
+                .
+            </summary>
+            <param name="hFile">Specifies an open handle to a top-level collection.</param>
+            <param name="lpBuffer">
+                Pointer to a caller-allocated buffer that the routine uses to return the requested product string.
+                The routine returns a NULL-terminated wide character string.
+            </param>
+            <param name="BufferLength">
+                Specifies the length, in bytes, of a caller-allocated buffer provided at Buffer.
+                If the buffer is not large enough to return the entire NULL-terminated embedded string, the routine returns nothing
+                in the buffer.
+            </param>
+            <returns>
+                HidD_GetProductString returns TRUE if it successfully returns the entire NULL-terminated embedded string.
+                Otherwise, the routine returns FALSE. Use GetLastError to get extended error information.
+            </returns>
+        </member>
+        <member name="M:UsbRelayNet.Win32.Hid.HidD_GetHidGuid(System.Guid@)">
+            <summary>
+                The HidD_GetHidGuid routine returns the
+                <see href="https://docs.microsoft.com/windows-hardware/drivers/">device interface GUID</see> for HIDClass devices.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/hidsdi/nf-hidsdi-hidd_gethidguid">
+                    HidD_GetHidGuid
+                    function
+                </see>
+            </summary>
+            <param name="gHid">
+                Pointer to a caller-allocated GUID buffer that the routine uses to return the device interface GUID
+                for HIDClass devices.
+            </param>
+        </member>
+        <member name="M:UsbRelayNet.Win32.Hid.HidD_GetAttributes(System.IntPtr,UsbRelayNet.Win32.Hid.HidD_Attributes@)">
+            <summary>
+                The HidD_GetAttributes routine returns the attributes of a specified top-level collection.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/hidsdi/nf-hidsdi-hidd_getattributes">
+                    HidD_GetAttributes
+                    function
+                </see>
+                .
+            </summary>
+            <param name="hFile">Specifies an open handle to a top-level collection.</param>
+            <param name="Attributes">
+                Pointer to a caller-allocated HIDD_ATTRIBUTES structure that returns the attributes of the
+                collection specified by HidDeviceObject.
+            </param>
+            <returns>HidD_GetAttributes returns TRUE if succeeds; otherwise, it returns FALSE.</returns>
+        </member>
+        <member name="M:UsbRelayNet.Win32.Hid.HidD_SetFeature(System.IntPtr,System.Byte@,System.Int32)">
+            <summary>
+                The HidD_SetFeature routine sends a feature report to a top-level collection.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/hidsdi/nf-hidsdi-hidd_setfeature">
+                    HidD_SetFeature
+                    function
+                </see>
+                .
+            </summary>
+            <param name="hFile">Specifies an open handle to a top-level collection.</param>
+            <param name="lpReportBuffer">
+                Pointer to a caller-allocated feature report buffer that the caller uses to specify a HID
+                report ID.
+            </param>
+            <param name="ReportBufferLength">
+                Specifies the size, in bytes, of the report buffer.
+                The report buffer must be large enough to hold the feature report -- excluding its report ID, if report IDs are
+                used -- plus one additional byte that specifies a nonzero report ID or zero.
+            </param>
+            <returns>
+                If HidD_SetFeature succeeds, it returns TRUE; otherwise, it returns FALSE. Use GetLastError to get extended
+                error information.
+            </returns>
+        </member>
+        <member name="M:UsbRelayNet.Win32.Hid.HidD_GetFeature(System.IntPtr,System.Byte@,System.Int32)">
+            <summary>
+                The HidD_GetFeature routine returns a feature report from a specified top-level collection.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows-hardware/drivers/ddi/hidsdi/nf-hidsdi-hidd_getfeature">
+                    HidD_GetFeature
+                    function
+                </see>
+                .
+            </summary>
+            <param name="hFile">Specifies an open handle to a top-level collection.</param>
+            <param name="lpReportBuffer">
+                Pointer to a caller-allocated HID report buffer that the caller uses to specify a report ID.
+                HidD_GetFeature uses ReportBuffer to return the specified feature report.
+            </param>
+            <param name="ReportBufferLength">
+                Specifies the size, in bytes, of the report buffer.
+                The report buffer must be large enough to hold the feature report -- excluding its report ID, if report IDs are
+                used -- plus one additional byte that specifies a nonzero report ID or zero.
+            </param>
+            <returns>
+                If HidD_GetFeature succeeds, it returns TRUE; otherwise, it returns FALSE. Use GetLastError to get extended
+                error information.
+            </returns>
+        </member>
+        <member name="T:UsbRelayNet.Win32.Kernel32">
+            <summary>
+                Functions, imported from kernel32.dll
+            </summary>
+        </member>
+        <member name="M:UsbRelayNet.Win32.Kernel32.CloseHandle(System.IntPtr)">
+            <summary>
+                Closes an open object handle.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-closehandle">
+                    CloseHandle
+                    function
+                </see>
+                .
+            </summary>
+            <param name="hFile">A valid handle to an open object.</param>
+            <returns>
+                If the function succeeds, the return value is nonzero.
+                If the function fails, the return value is zero.To get extended error information, call GetLastError.
+            </returns>
+        </member>
+        <member name="M:UsbRelayNet.Win32.Kernel32.CreateFile(System.String,System.UInt32,System.UInt32,System.IntPtr,System.UInt32,System.UInt32,System.IntPtr)">
+            <summary>
+                Creates or opens a file or I/O device.
+                The most commonly used I/O devices are as follows: file, file stream, directory, physical disk, volume, console
+                buffer, tape drive, communications resource, mailslot, and pipe.
+                The function returns a handle that can be used to access the file or device for various types of I/O depending on
+                the file or device and the flags and attributes specified.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew">CreateFileW function</see>
+                .
+            </summary>
+            <param name="strName">
+                The name of the file or device to be created or opened. You may use either forward slashes (/) or
+                backslashes () in this name.
+            </param>
+            <param name="nAccess">
+                The requested access to the file or device, which can be summarized as read, write, both or
+                neither zero).
+            </param>
+            <param name="nShareMode">
+                The requested sharing mode of the file or device, which can be read, write, both, delete, all of these, or none
+                (refer to the following table).
+                Access requests to attributes or extended attributes are not affected by this flag.
+            </param>
+            <param name="lpSecurity">
+                A pointer to a
+                <see href="https://docs.microsoft.com/previous-versions/windows/desktop/legacy/aa379560(v=vs.85)">SECURITY_ATTRIBUTES</see>
+                structure that contains two separate but related data members: an optional security descriptor, and a Boolean value
+                that determines whether the returned handle can be inherited by child processes.
+            </param>
+            <param name="nCreationFlags">An action to take on a file or device that exists or does not exist.</param>
+            <param name="nAttributes">
+                The file or device attributes and flags, FILE_ATTRIBUTE_NORMAL being the most common default
+                value for files.
+            </param>
+            <param name="lpTemplate">
+                A valid handle to a template file with the GENERIC_READ access right.
+                The template file supplies file attributes and extended attributes for the file that is being created.
+            </param>
+            <returns>
+                If the function succeeds, the return value is an open handle to the specified file, device, named pipe, or mail
+                slot.
+                If the function fails, the return value is INVALID_HANDLE_VALUE.To get extended error information, call
+                GetLastError.
+            </returns>
+        </member>
+        <member name="T:UsbRelayNet.Win32.SetupApi">
+            <summary>
+                Functions, imported from setupapi.dll
+            </summary>
+        </member>
+        <member name="T:UsbRelayNet.Win32.SetupApi.SP_DEVICE_INTERFACE_DATA">
+            <summary>
+                An SP_DEVICE_INTERFACE_DATA structure defines a device interface in a device information set.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/setupapi/ns-setupapi-sp_device_interface_data">
+                    SP_DEVICE_INTERFACE_DATA
+                    structure
+                </see>
+                .
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.SetupApi.SP_DEVICE_INTERFACE_DATA.cbSize">
+            <summary>
+                The size, in bytes, of the SP_DEVICE_INTERFACE_DATA structure. For more information, see the Remarks section.
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.SetupApi.SP_DEVICE_INTERFACE_DATA.interfaceClassGuid">
+            <summary>
+                The GUID for the class to which the device interface belongs.
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.SetupApi.SP_DEVICE_INTERFACE_DATA.flags">
+            <summary>
+                Can be one or more of the following:
+                <list type="bullet">
+                    <item>
+                        <term>SPINT_ACTIVE</term>
+                        <description>The interface is active (enabled).</description>
+                    </item>
+                    <item>
+                        <term>SPINT_DEFAULT</term>
+                        <description>The interface is the default interface for the device class.</description>
+                    </item>
+                    <item>
+                        <term>SPINT_REMOVED</term>
+                        <description>The interface is removed.</description>
+                    </item>
+                </list>
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.SetupApi.SP_DEVICE_INTERFACE_DATA.reserved">
+            <summary>
+                Reserved. Do not use.
+            </summary>
+        </member>
+        <member name="T:UsbRelayNet.Win32.SetupApi.SP_DEVINFO_DATA">
+            <summary>
+                An SP_DEVINFO_DATA structure defines a device instance that is a member of a device information set.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/setupapi/ns-setupapi-sp_devinfo_data">
+                    SP_DEVINFO_DATA
+                    structure
+                </see>
+                .
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.SetupApi.SP_DEVINFO_DATA.cbSize">
+            <summary>
+                The size, in bytes, of the SP_DEVINFO_DATA structure. For more information, see the following Remarks section.
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.SetupApi.SP_DEVINFO_DATA.ClassGuid">
+            <summary>
+                The GUID of the device's setup class.
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.SetupApi.SP_DEVINFO_DATA.DevInst">
+            <summary>
+                An opaque handle to the device instance (also known as a handle to the devnode).
+            </summary>
+        </member>
+        <member name="F:UsbRelayNet.Win32.SetupApi.SP_DEVINFO_DATA.Reserved">
+            <summary>
+                Reserved. For internal use only.
+            </summary>
+        </member>
+        <member name="M:UsbRelayNet.Win32.SetupApi.SetupDiGetClassDevs(System.Guid@,System.String,System.IntPtr,System.UInt32)">
+            <summary>
+                The SetupDiGetClassDevs function returns a handle to a device information set that contains requested device
+                information elements for a local computer.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/en-us/windows/win32/api/setupapi/nf-setupapi-setupdigetclassdevsw">
+                    SetupDiGetClassDevsW
+                    function
+                </see>
+                .
+            </summary>
+            <param name="gClass">
+                A pointer to the GUID for a
+                <see href="https://docs.microsoft.com/windows/desktop/api/setupapi/ns-setupapi-sp_devinfo_data">device setup class</see>
+                or a <see href="https://msdn.microsoft.com/C989D2D3-E8DE-4D64-86EE-3D3B3906390D">device interface class</see>. This
+                pointer is optional and can be NULL. For more information about how to set ClassGuid, see the following Remarks
+                section.
+            </param>
+            <param name="strEnumerator">
+                A pointer to a NULL-terminated string that specifies:
+                <list type="bullet">
+                    <item>
+                        <description>
+                            An identifier(ID) of a Plug and Play(PnP) enumerator.
+                            This ID can either be the value's globally unique identifier (GUID) or symbolic name.
+                            For example, "PCI" can be used to specify the PCI PnP value.
+                            Other examples of symbolic names for PnP values include "USB," "PCMCIA," and "SCSI".
+                        </description>
+                    </item>
+                    <item>
+                        <description>
+                            A PnP device instance ID.When specifying a PnP device instance ID, DIGCF_DEVICEINTERFACE must be set in
+                            the Flags parameter.
+                        </description>
+                    </item>
+                </list>
+                This pointer is optional and can be NULL.If an enumeration value is not used to select devices, set Enumerator to
+                NULL
+            </param>
+            <param name="hParent">
+                A handle to the top-level window to be used for a user interface that is associated with installing a device
+                instance in the device information set.
+                This handle is optional and can be NULL.
+            </param>
+            <param name="nFlags">
+                A variable of type DWORD that specifies control options that filter the device information
+                elements that are added to the device information set.
+            </param>
+            <returns>
+                If the operation succeeds, SetupDiGetClassDevs returns a handle to a
+                <see href="https://docs.microsoft.com/windows-hardware/drivers/install/device-information-sets">
+                    device information
+                    set
+                </see>
+                that contains all installed devices that matched the supplied parameters. If the operation fails, the
+                function returns INVALID_HANDLE_VALUE. To get extended error information, call GetLastError.
+            </returns>
+        </member>
+        <member name="M:UsbRelayNet.Win32.SetupApi.SetupDiGetDeviceInterfaceDetail(System.IntPtr,UsbRelayNet.Win32.SetupApi.SP_DEVICE_INTERFACE_DATA@,System.IntPtr,System.UInt32,System.UInt32@,System.IntPtr)">
+            <summary>
+                The SetupDiGetDeviceInterfaceDetail function returns details about a device interface.
+                <br />
+                See
+                <see
+                    href="https://docs.microsoft.com/en-us/windows/win32/api/setupapi/nf-setupapi-setupdigetdeviceinterfacedetailw">
+                    SetupDiGetDeviceInterfaceDetailW
+                    function
+                </see>
+                .
+            </summary>
+            <param name="hDevInfo">
+                A pointer to the device information set that contains the interface for which to retrieve
+                details. This handle is typically returned by SetupDiGetClassDevs.
+            </param>
+            <param name="deviceInterfaceData">
+                A pointer to an SP_DEVICE_INTERFACE_DATA structure that specifies the interface in
+                DeviceInfoSet for which to retrieve details. A pointer of this type is typically returned by
+                SetupDiEnumDeviceInterfaces.
+            </param>
+            <param name="deviceInterfaceDetailData">
+                A pointer to an SP_DEVICE_INTERFACE_DETAIL_DATA structure to receive information about the specified interface.
+                This parameter is optional and can be NULL.
+                This parameter must be NULL if DeviceInterfaceDetailSize is zero.
+                If this parameter is specified, the caller must set DeviceInterfaceDetailData.cbSize to
+                sizeof(SP_DEVICE_INTERFACE_DETAIL_DATA) before calling this function.
+                The cbSize member always contains the size of the fixed part of the data structure, not a size reflecting the
+                variable-length string at the end.
+            </param>
+            <param name="deviceInterfaceDetailDataSize">
+                The size of the DeviceInterfaceDetailData buffer.
+                The buffer must be at least (offsetof(SP_DEVICE_INTERFACE_DETAIL_DATA, DevicePath) + sizeof(TCHAR)) bytes, to
+                contain the fixed part of the structure and a single NULL to terminate an empty MULTI_SZ string.
+                This parameter must be zero if DeviceInterfaceDetailData is NULL.
+            </param>
+            <param name="requiredSize">
+                A pointer to a variable of type DWORD that receives the required size of the DeviceInterfaceDetailData buffer.
+                This size includes the size of the fixed part of the structure plus the number of bytes required for the
+                variable-length device path string.
+                This parameter is optional and can be NULL.
+            </param>
+            <param name="deviceInfoData">
+                A pointer to a buffer that receives information about the device that supports the requested interface.
+                The caller must set DeviceInfoData.cbSize to sizeof(SP_DEVINFO_DATA).
+                This parameter is optional and can be NULL.
+            </param>
+            <returns>
+                SetupDiGetDeviceInterfaceDetail returns TRUE if the function completed without error.
+                If the function completed with an error, FALSE is returned and the error code for the failure can be retrieved by
+                calling GetLastError.
+            </returns>
+        </member>
+        <member name="M:UsbRelayNet.Win32.SetupApi.SetupDiEnumDeviceInterfaces(System.IntPtr,System.UInt32,System.Guid@,System.UInt32,UsbRelayNet.Win32.SetupApi.SP_DEVICE_INTERFACE_DATA@)">
+            <summary>
+                The SetupDiEnumDeviceInterfaces function enumerates the device interfaces that are contained in a device
+                information set.
+                <br />
+                See
+                <see href="https://docs.microsoft.com/ru-ru/windows/win32/api/setupapi/nf-setupapi-setupdienumdeviceinterfaces">
+                    SetupDiEnumDeviceInterfaces
+                    function
+                </see>
+                .
+            </summary>
+            <param name="lpDeviceInfoSet">
+                A pointer to a device information set that contains the device interfaces for which to return information.
+                This handle is typically returned by SetupDiGetClassDevs.
+            </param>
+            <param name="nDeviceInfoData">
+                A pointer to an SP_DEVINFO_DATA structure that specifies a device information element in DeviceInfoSet.
+                This parameter is optional and can be NULL.
+                If this parameter is specified, SetupDiEnumDeviceInterfaces constrains the enumeration to the interfaces that are
+                supported by the specified device.
+                If this parameter is NULL, repeated calls to SetupDiEnumDeviceInterfaces return information about the interfaces
+                that are associated with all the device information elements in DeviceInfoSet.
+                This pointer is typically returned by SetupDiEnumDeviceInfo.
+            </param>
+            <param name="gClass">A pointer to a GUID that specifies the device interface class for the requested interface.</param>
+            <param name="nIndex">
+                A zero-based index into the list of interfaces in the device information set.
+                The caller should call this function first with MemberIndex set to zero to obtain the first interface.
+                Then, repeatedly increment MemberIndex and retrieve an interface until this function fails and GetLastError returns
+                ERROR_NO_MORE_ITEMS.
+            </param>
+            <param name="oInterfaceData">
+                A pointer to a caller-allocated buffer that contains, on successful return, a completed SP_DEVICE_INTERFACE_DATA
+                structure that identifies an interface that meets the search parameters.
+                The caller must set DeviceInterfaceData.cbSize to sizeof(SP_DEVICE_INTERFACE_DATA) before calling this function.
+            </param>
+            <returns>
+                SetupDiEnumDeviceInterfaces returns TRUE if the function completed without error.
+                If the function completed with an error, FALSE is returned and the error code for the failure can be retrieved by
+                calling GetLastError.
+            </returns>
+        </member>
+        <member name="M:UsbRelayNet.Win32.SetupApi.SetupDiDestroyDeviceInfoList(System.IntPtr)">
+            <summary>
+                The SetupDiDestroyDeviceInfoList function deletes a device information set and frees all associated memory.
+            </summary>
+            <param name="lpInfoSet">A handle to the device information set to delete.</param>
+            <returns>
+                The function returns TRUE if it is successful.
+                Otherwise, it returns FALSE and the logged error can be retrieved with a call to GetLastError.
+            </returns>
+        </member>
+    </members>
+</doc>
